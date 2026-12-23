@@ -1,7 +1,9 @@
 package bighitbox.mixin;
 
 import bighitbox.client.BigHitboxClient;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.util.math.Box;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,18 +17,20 @@ public abstract class EntityMixin {
     private void bighitbox$resize(CallbackInfoReturnable<Box> cir) {
         if (!BigHitboxClient.enabled) return;
 
+        Entity entity = (Entity)(Object)this;
+
+        if (!(entity instanceof LivingEntity)) return;
+
+        if (entity == MinecraftClient.getInstance().player) return;
+
         Box box = cir.getReturnValue();
 
-        double centerX = (box.minX + box.maxX) / 2.0;
-        double centerZ = (box.minZ + box.maxZ) / 2.0;
+        double x = (box.minX + box.maxX) / 2.0;
+        double z = (box.minZ + box.maxZ) / 2.0;
 
         cir.setReturnValue(new Box(
-            centerX - 5.0,
-            box.minY,
-            centerZ - 5.0,
-            centerX + 5.0,
-            box.minY + 7.0,
-            centerZ + 5.0
+            x - 5.0, box.minY, z - 5.0,
+            x + 5.0, box.minY + 7.0, z + 5.0
         ));
     }
 }
