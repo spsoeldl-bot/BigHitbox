@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "bighitbox",
+  "version": "1.0.0",
+  "name": "BigHitbox",
+  "description": "BigHitbox for Minecraft 1.21.11",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "bighitbox.client.BigHitboxClient"
+    ]
+  },
+  "mixins": [
+    "bighitbox.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
