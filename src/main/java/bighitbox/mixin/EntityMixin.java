@@ -1,6 +1,7 @@
 package bighitbox.mixin;
 
 import bighitbox.client.BigHitboxClient;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,8 +17,9 @@ public abstract class EntityMixin {
         if (!BigHitboxClient.enabled) return;
 
         Entity entity = (Entity)(Object)this;
+        MinecraftClient client = MinecraftClient.getInstance();
 
-        if (entity instanceof LivingEntity) {
+        if (entity instanceof LivingEntity && entity != client.player) {
             cir.setReturnValue(5.0F);
         }
     }
